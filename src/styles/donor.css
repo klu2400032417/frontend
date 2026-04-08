@@ -1,0 +1,26 @@
+.donor-layout {
+  padding: 30px;
+}
+
+.donor-form input {
+  display: block;
+  margin: 8px 0;
+  padding: 8px;
+  width: 300px;
+}
+
+.donor-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.donor-table th {
+  background: #0e64bb;
+  color: white;
+}
+
+.donor-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}

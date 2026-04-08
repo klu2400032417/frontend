@@ -1,0 +1,39 @@
+.form-box input {
+  display: block;
+  margin: 10px 0;
+  padding: 8px;
+  width: 300px;
+}
+
+.delete-btn {
+  background: red;
+}
+
+.delete-btn:hover {
+  background: darkred;
+}
+
+/* TABLE */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+/* HEADER */
+.admin-table th {
+  background: #0e64bb;
+  color: white;
+  border: 1px solid #000;   /* 🔥 visible border */
+}
+
+/* CELLS */
+.admin-table td {
+  border: 1px solid #000;   /* 🔥 visible border */
+  padding: 10px;
+}
+
+/* ROW HOVER */
+.admin-table tr:hover {
+  background: #f2f2f2;
+}

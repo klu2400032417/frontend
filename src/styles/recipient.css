@@ -1,0 +1,26 @@
+.recipient-layout {
+  padding: 30px;
+}
+
+.recipient-form input {
+  display: block;
+  margin: 8px 0;
+  padding: 8px;
+  width: 300px;
+}
+
+.recipient-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.recipient-table th {
+  background: #0e64bb;
+  color: white;
+}
+
+.recipient-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
