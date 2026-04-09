@@ -2,9 +2,12 @@ import { useState, useEffect } from "react";
 import "../styles/login.css";
 import Header from "../components/Header";
 import { useNavigate } from "react-router-dom";
+import API from "../api/axios";
 
 export default function Login() {
   const [role, setRole] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [userCaptcha, setUserCaptcha] = useState("");
 
@@ -25,7 +28,12 @@ export default function Login() {
     generateCaptcha();
   }, []);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    if (!email.trim() || !password || !role) {
+      alert("Please fill Email, Password and Role.");
+      return;
+    }
+
     // 🔥 CAPTCHA VALIDATION
     if (userCaptcha !== captcha) {
       alert("Invalid Captcha ❌");
@@ -33,19 +41,77 @@ export default function Login() {
       return;
     }
 
-    // ✅ ADMIN LOGIN
-    if (role === "admin") {
+    try {
+      let res;
+
+      if (role === "admin") {
+        res = await API.post("/adminapi/login", { username: email, password });
+        localStorage.setItem(
+          "user",
+          JSON.stringify({
+            role: "admin",
+            id: res.data?.username,
+            username: res.data?.username,
+            email,
+            raw: res.data,
+          }),
+        );
+        navigate("/admin/dashboard");
+        return;
+      }
+
+      if (role === "logistics") {
+        res = await API.post("/logisticsapi/login", { email, password });
+        localStorage.setItem(
+          "user",
+          JSON.stringify({
+            role: "logistics",
+            id: res.data?.id,
+            name: res.data?.name,
+            email: res.data?.email,
+            raw: res.data,
+          }),
+        );
+        navigate("/logistics/dashboard");
+        return;
+      }
+
+      if (role === "donor") {
+        res = await API.post("/donorapi/login", { email, password });
+        localStorage.setItem(
+          "user",
+          JSON.stringify({
+            role: "donor",
+            donorId: res.data?.donorId,
+            name: res.data?.name,
+            email: res.data?.email,
+            raw: res.data,
+          }),
+        );
+        navigate("/donor/dashboard");
+        return;
+      }
+
+      // recipient
+      res = await API.post("/recipient/login", { email, password });
       localStorage.setItem(
         "user",
-        JSON.stringify({ username: "admin", role: "admin" }),
+        JSON.stringify({
+          role: "recipient",
+          recipientId: res.data?.recipientId,
+          name: res.data?.name,
+          email: res.data?.email,
+          raw: res.data,
+        }),
       );
-      navigate("/dashboard/admin");
-      return;
+      navigate("/recipient/dashboard");
+    } catch (err) {
+      const message =
+        err?.response?.data?.message ||
+        err?.response?.data ||
+        "Unable to login. Check credentials / backend.";
+      alert(message);
     }
-
-    // other roles (temporary)
-    localStorage.setItem("user", JSON.stringify({ role }));
-    navigate(`/dashboard/${role}`);
   };
 
   return (
@@ -56,8 +122,18 @@ export default function Login() {
         <div className="login-card">
           <h2>Login</h2>
 
-          <input type="email" placeholder="Email" />
-          <input type="password" placeholder="Password" />
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
           <select onChange={(e) => setRole(e.target.value)}>
             <option value="">Select Role</option>
@@ -102,6 +178,26 @@ export default function Login() {
           <button className="login-btn" onClick={handleLogin}>
             Login
           </button>
+
+          {/* Sign Up Link */}
+          <p style={{ marginTop: "20px", color: "#666", fontSize: "14px" }}>
+            Don't have an account?{" "}
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/signup");
+              }}
+              style={{
+                color: "#0e64bb",
+                textDecoration: "none",
+                fontWeight: "600",
+                cursor: "pointer",
+              }}
+            >
+              Sign up
+            </a>
+          </p>
         </div>
       </div>
     </>
